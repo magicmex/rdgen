@@ -406,6 +406,14 @@ jobs:
         with:
           version: ${{ env.LLVM_VERSION }}
 
+      - name: Ensure unzip (needed by flutter-action on Windows)
+        shell: bash
+        run: |
+          if ! command -v unzip >/dev/null 2>&1; then
+            for i in 1 2 3; do choco install unzip -y --no-progress && break || sleep 10; done
+          fi
+          command -v unzip || { echo "unzip fehlt"; exit 1; }
+
       - name: Install flutter
         uses: subosito/flutter-action@v2.12.0 #https://github.com/subosito/flutter-action/issues/277
         with:
